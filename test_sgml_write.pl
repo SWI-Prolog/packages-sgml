@@ -45,8 +45,14 @@
 :- dynamic failed/2.
 
 test_sgml_write :-                              % default test
-    fp('Test'),
+    test_input('Test', Dir),
+    fp(Dir),
     run_tests(sgml_write_escape).
+
+test_input(Name, Path) :-
+    source_file(test_sgml_write, MyFile),
+    file_directory_name(MyFile, MyDir),
+    atomic_list_concat([MyDir, Name], /, Path).
 
 test(File) :-
     file_name_extension(_, xml, File),
