@@ -529,10 +529,12 @@ emit_name(Term, _, _) :-
 %   valid_name(+Name) is det.
 %
 %   Raise a domain error if Name is not a valid XML name.  Writing such
-%   a name would change the structure of the document.
+%   a name would change the structure of the document.  XML names may
+%   hold any Unicode letter.  If the output stream cannot represent the
+%   name, writing it raises an I/O error.
 
 valid_name(Name) :-
-    (   xml_name(Name)
+    (   xml_name(Name, unicode)
     ->  true
     ;   domain_error(xml_name, Name)
     ).
